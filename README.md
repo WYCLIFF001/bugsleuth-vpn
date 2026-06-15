@@ -438,7 +438,7 @@ Renew  : password:days (SSH) / UUID:days (XRAY)
 ```bash
 systemctl status nginx
 systemctl status haproxy
-systemctl status ssh
+systemctl status bssh
 systemctl status dropbear
 systemctl status ws
 systemctl status dnstt
