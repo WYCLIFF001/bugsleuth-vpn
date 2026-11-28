@@ -2,7 +2,7 @@
 <h1 align="center">Auto Script VPN Service Installer</h1>
 <h2 align="center">SSH/OpenVPN/XRAY with Telegram Bot Management</h2>
 <p align="center">
-<img src="https://img.shields.io/badge/Release-v0.1.5-blue.svg">
+<img src="https://img.shields.io/badge/Release-v0.1.6-blue.svg">
 <img src="https://img.shields.io/badge/Systemd-Required-green.svg">
 <img src="https://img.shields.io/badge/License-MIT-yellow.svg">
 <img src="https://img.shields.io/badge/IPv4-Supported-brightgreen.svg">
@@ -93,27 +93,27 @@ apt update -y && apt install -y wget curl && apt upgrade -y && apt dist-upgrade 
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -127,27 +127,27 @@ apt-get update && apt-get install -y wget curl && apt-get upgrade -y && apt dist
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -161,27 +161,27 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -195,27 +195,27 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -229,27 +229,27 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -263,27 +263,27 @@ pacman -S --noconfirm wget curl && pacman -Syu --noconfirm && grub-mkconfig -o /
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -297,27 +297,27 @@ zypper install -y wget curl && zypper refresh && zypper update -y && zypper dist
 
 **Installation — x86_64 (64-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-x86_64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-x86_64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — aarch64 (64-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-aarch64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-aarch64 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — armv7 (32-bit ARM):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-armv7 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-armv7 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — i686 (32-bit Intel/AMD):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-i686 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-i686 -O installer && chmod +x installer && ./installer
 ```
 
 **Installation — riscv64 (RISC-V 64-bit):**
 ```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.5/installer-riscv64 -O installer && chmod +x installer && ./installer
+wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.6/installer-riscv64 -O installer && chmod +x installer && ./installer
 ```
 
 ---
@@ -427,6 +427,53 @@ Renew  : password:days (SSH) / UUID:days (XRAY)
 
 ---
 
+## 🔁 Running the script on a server that already has it
+
+The script detects an existing installation and, instead of the install
+wizard, shows the same server-information card followed by what is installed
+against the latest GitHub releases:
+
+| Binary | Installed | Latest | Status |
+|--------|-----------|--------|--------|
+
+and asks what to do:
+
+- **Update** — install only the binaries that have a newer release
+- **Force update** — re-download every binary, newer or not
+- **Full reinstall** — run the whole installer again (asks to confirm first)
+- **Quit** — change nothing
+
+HAProxy is the only ingress. nginx is no longer installed; on an existing
+server it is stopped and disabled during an update or reinstall.
+
+## 🗑️ Uninstalling
+
+```bash
+installer --uninstall
+```
+
+Asks "Are you sure?" (default **No**) and then for the word `UNINSTALL` before
+anything is touched. It then:
+
+- stops and disables every service (ws, bssh, bot, bvpn, xray, udp-custom,
+  dnstt, both OpenVPN instances, haproxy) and deletes their unit files
+- unpins HAProxy, and removes the `haproxy`, `openvpn` and `speedtest` packages
+  (and the Ookla repo)
+- deletes the binaries — including `/usr/sbin/haproxy` and its backup
+- deletes every folder it created: `/etc/websocket-proxy`, `/etc/xray`,
+  `/etc/domain`, `/etc/openvpn`, `/etc/haproxy`, logs, `acme.sh`
+- deletes the cron jobs (including the nightly auto-reboot), the sysctl / limits
+  tuning and the banners, and takes its firewall rules out again
+
+This **deletes the bot database (every account) and the TLS certificates** and
+cannot be undone. Files that were edited in place (`sshd_config`, the PAM
+password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel,
+fail2ban and nginx are left alone — there is no original to restore.
+
+If you reach the server through its own tunnel you will be disconnected when
+`ws` stops; the uninstall carries on regardless and logs to
+`/var/log/autoscript-uninstall.log`. A reboot afterwards is recommended.
+
 ## 🔒 Post Installation
 
 **Required Open Ports (Cloud Firewall):**
@@ -436,7 +483,6 @@ Renew  : password:days (SSH) / UUID:days (XRAY)
 
 **Verify Services:**
 ```bash
-systemctl status nginx
 systemctl status haproxy
 systemctl status ssh
 systemctl status dropbear
