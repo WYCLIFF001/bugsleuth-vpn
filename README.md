@@ -205,8 +205,7 @@ Swap `latest/download` for `download/<tag>` — for example `releases/download/v
 
 | Group | Service | Port(s) |
 |-------|---------|---------|
-| **SSH** | OpenSSH | 22 |
-| | SSH WebSocket (TLS & non-TLS) | 443 / 80 |
+| **SSH** | bssh over WebSocket (TLS & non-TLS) | 443 / 80 |
 | | SSH SSL/TLS | 443 |
 | | SSH UDP Custom | 8443 |
 | **OpenVPN** | WebSocket (TLS & non-TLS) | 443 / 80 |
@@ -221,7 +220,7 @@ Swap `latest/download` for `download/<tag>` — for example `releases/download/v
 
 **XRAY transport modes:** WebSocket · gRPC · HTTPUpgrade · XHTTP (Reality) · XHTTP (Vision) · XHTTP (SplitHTTP)
 
-HAProxy is the only ingress — nginx is no longer installed.
+HAProxy is the only ingress — nginx is no longer installed. The server's own OpenSSH (port 22) is not part of the service and the installer never modifies it; see [Securing your server's SSH](#securing-your-servers-ssh).
 
 ---
 
@@ -294,7 +293,7 @@ Exit codes: `0` activated · `1` any other failure · `3` key in use elsewhere �
 
 ## Post-installation
 
-**Open these ports in your cloud firewall:**
+**Open these ports in your cloud firewall** (22 is your own SSH access):
 
 ```
 22, 80, 443, 1194, 2200, 8443
@@ -304,8 +303,7 @@ Exit codes: `0` activated · `1` any other failure · `3` key in use elsewhere �
 
 ```bash
 systemctl status haproxy
-systemctl status ssh
-systemctl status dropbear
+systemctl status bssh
 systemctl status ws
 systemctl status dnstt
 systemctl status udp-custom
@@ -313,7 +311,38 @@ systemctl status xray
 systemctl status openvpn-server@server-tcp-1194.service
 systemctl status openvpn-server@server-udp-2200.service
 systemctl status bot
+systemctl status autoscript-iptables
 ```
+
+Cron's unit name depends on the distro (`cron` on Debian, Ubuntu and openSUSE, `crond` on the RHEL family, `cronie` on Arch).
+
+Logs live in the journal, which is kept across reboots and capped at 100 MB: `journalctl -u bssh -e`.
+
+---
+
+## What the installer takes from your distro
+
+Everything else is a static binary, so the distro only supplies:
+
+| Package | Used for |
+|---------|----------|
+| `openvpn` | OpenVPN server (the only service binary taken from the distro) |
+| `haproxy` | its systemd unit and service user; the binary itself is replaced with our own build, and the package is then pinned so upgrades cannot undo that |
+| `iptables` | NAT and port rules, restored at boot by `autoscript-iptables.service` |
+| `socat` | certificate issuing (`acme.sh --standalone`) |
+| `openssl`, `ca-certificates` | certificates and HTTPS downloads |
+| `curl`, `wget` | downloading releases and `acme.sh` |
+| `cron` | nightly reboot, certificate renewal, banner rotation |
+
+Nothing else is installed (no fail2ban, rsyslog, git, jq or nginx).
+
+## Securing your server's SSH
+
+The installer no longer touches the server's own OpenSSH, so it stays exactly as your provider configured it. bssh has no connection to it. With no fail2ban, protect it yourself:
+
+- Log in with an SSH key and turn password login off: set `PasswordAuthentication no` in `/etc/ssh/sshd_config.d/99-local.conf`, then `systemctl reload sshd` (or `ssh` on Debian/Ubuntu).
+- Or, if you keep passwords, use a long random one and `PermitRootLogin prohibit-password`.
+- Optional: restrict port 22 to your own IP in the cloud firewall.
 
 ---
 
@@ -331,7 +360,7 @@ Asks "Are you sure?" (default **No**) and then for the word `UNINSTALL` before a
 - deletes every folder it created: `/etc/websocket-proxy`, `/etc/xray`, `/etc/domain`, `/etc/openvpn`, `/etc/haproxy`, logs, `acme.sh`
 - deletes the cron jobs (including the nightly auto-reboot), the sysctl / limits tuning and the banners, and takes its firewall rules out again
 
-> **Warning:** This **deletes the bot database (every account) and the TLS certificates** and cannot be undone. Files that were edited in place (`sshd_config`, the PAM password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel, fail2ban and nginx are left alone — there is no original to restore.
+> **Warning:** This **deletes the bot database (every account) and the TLS certificates** and cannot be undone. Files that were edited in place (the PAM password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel, fail2ban and nginx are left alone — there is no original to restore.
 
 If you reach the server through its own tunnel you will be disconnected when `ws` stops; the uninstall carries on regardless and logs to `/var/log/autoscript-uninstall.log`. A reboot afterwards is recommended.
 
@@ -351,6 +380,8 @@ The README never hard-codes a version. The install commands use `releases/latest
 > `latest` ignores drafts and pre-releases. If a release is marked pre-release, the README keeps serving the previous one.
 
 ### Building `configs.zip`
+
+> `sshd_config` inside `configs.zip` is no longer used and can be dropped from the zip.
 
 OpenVPN certificates are pre-generated so an install does not spend minutes on a CA and DH parameters. Only five files differ per set, so the zip holds the shared files once:
 
