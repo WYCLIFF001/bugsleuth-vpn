@@ -1,437 +1,267 @@
-<p align="center">
 <h1 align="center">Auto Script VPN Service Installer</h1>
-<h2 align="center">SSH/OpenVPN/XRAY with Telegram Bot Management</h2>
+<h3 align="center">SSH · OpenVPN · XRAY — managed from a Telegram Bot</h3>
+
 <p align="center">
-<img src="https://img.shields.io/badge/Release-v0.1.7-blue.svg">
-<img src="https://img.shields.io/badge/Systemd-Required-green.svg">
-<img src="https://img.shields.io/badge/License-MIT-yellow.svg">
-<img src="https://img.shields.io/badge/IPv4-Supported-brightgreen.svg">
-<img src="https://img.shields.io/badge/IPv6-Supported-brightgreen.svg">
-</p>
+  <a href="https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/WYCLIFF001/bugsleuth-vpn?label=Release&color=blue"></a>
+  <a href="https://github.com/WYCLIFF001/bugsleuth-vpn/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/WYCLIFF001/bugsleuth-vpn/total?label=Downloads&color=blue"></a>
+  <img alt="Systemd required" src="https://img.shields.io/badge/Systemd-Required-green.svg">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
+  <img alt="IPv4" src="https://img.shields.io/badge/IPv4-Supported-brightgreen.svg">
+  <img alt="IPv6" src="https://img.shields.io/badge/IPv6-Supported-brightgreen.svg">
 </p>
 
----
-
-<h2 align="center">Supported Linux Distribution</h2>
-<p align="center"><img src="https://d33wubrfki0l68.cloudfront.net/5911c43be3b1da526ed609e9c55783d9d0f6b066/9858b/assets/img/debian-ubuntu-hover.png" width="400"></p>
 <p align="center">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=debian&label=Debian%2010&message=Buster&color=purple">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=debian&label=Debian%2011&message=Bullseye&color=purple">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=debian&label=Debian%2012&message=Bookworm&color=purple">
+  <img alt="SSH WebSocket" src="https://img.shields.io/badge/SSH-WebSocket-8020f3?style=for-the-badge">
+  <img alt="OpenVPN TCP/UDP" src="https://img.shields.io/badge/OpenVPN-TCP/UDP-20f380?style=for-the-badge">
+  <img alt="XRAY VMess" src="https://img.shields.io/badge/XRAY-VMess-f34b20?style=for-the-badge">
+  <img alt="XRAY VLESS" src="https://img.shields.io/badge/XRAY-VLESS-f34b20?style=for-the-badge">
+  <img alt="XRAY Trojan" src="https://img.shields.io/badge/XRAY-Trojan-f34b20?style=for-the-badge">
 </p>
+
+<p align="center"><b>Tap your distro to jump straight to its install steps 👇</b></p>
+
 <p align="center">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=ubuntu&label=Ubuntu%2020.04&message=Focal&color=red">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=ubuntu&label=Ubuntu%2022.04&message=Jammy&color=red">
-<img src="https://img.shields.io/static/v1?style=for-the-badge&logo=ubuntu&label=Ubuntu%2024.04&message=Noble&color=red">
+  <a href="#debian"><img alt="Debian 10/11/12" src="https://img.shields.io/static/v1?style=for-the-badge&logo=debian&label=Debian&message=10%20%7C%2011%20%7C%2012&color=a80030"></a>
+  <a href="#ubuntu"><img alt="Ubuntu 20.04/22.04/24.04" src="https://img.shields.io/static/v1?style=for-the-badge&logo=ubuntu&label=Ubuntu&message=20.04%20%7C%2022.04%20%7C%2024.04&color=e95420"></a>
+  <a href="#centos-rocky"><img alt="CentOS Stream / Rocky" src="https://img.shields.io/static/v1?style=for-the-badge&logo=rockylinux&label=CentOS%20%2F%20Rocky&message=8%20%7C%209&color=10b981"></a>
+  <a href="#almalinux"><img alt="AlmaLinux 8/9" src="https://img.shields.io/static/v1?style=for-the-badge&logo=almalinux&label=AlmaLinux&message=8%20%7C%209&color=0f4266"></a>
+  <a href="#fedora"><img alt="Fedora 38/39/40" src="https://img.shields.io/static/v1?style=for-the-badge&logo=fedora&label=Fedora&message=38%20%7C%2039%20%7C%2040&color=51a2da"></a>
+  <a href="#arch"><img alt="Arch / Manjaro" src="https://img.shields.io/static/v1?style=for-the-badge&logo=archlinux&label=Arch%20%2F%20Manjaro&message=rolling&color=1793d1"></a>
+  <a href="#opensuse"><img alt="openSUSE" src="https://img.shields.io/static/v1?style=for-the-badge&logo=opensuse&label=openSUSE&message=Leap%2015.x%20%7C%20TW&color=73ba25"></a>
 </p>
 
 ---
 
-<h2 align="center">Network Protocols</h2>
-<h2 align="center">
+## Table of Contents
 
-![SSH](https://img.shields.io/badge/SSH-WebSocket-8020f3?style=for-the-badge&logo=Cloudflare&logoColor=white)
-![OpenVPN](https://img.shields.io/badge/OpenVPN-TCP/UDP-20f380?style=for-the-badge&logo=Cloudflare&logoColor=white)
-![VMESS](https://img.shields.io/badge/XRAY-Vmess-f34b20?style=for-the-badge&logo=Cloudflare&logoColor=white)
-![VLESS](https://img.shields.io/badge/XRAY-VLess-f34b20?style=for-the-badge&logo=Cloudflare&logoColor=white)
-![TROJAN](https://img.shields.io/badge/XRAY-Trojan-f34b20?style=for-the-badge&logo=Cloudflare&logoColor=white)
-
-</h2>
-
----
-
-## 📋 Requirements
-
-1. Domain Name
-2. Telegram Bot Token (Get from [@BotFather](https://t.me/botfather))
-3. VPS with Root Access
-4. Systemd Support
+1. [Requirements](#requirements)
+2. [Cloudflare settings](#cloudflare-settings)
+3. [Installation](#installation)
+   - [Step 1 — Prepare your distro](#step-1--prepare-your-distro): [Debian](#debian) · [Ubuntu](#ubuntu) · [CentOS / Rocky](#centos-rocky) · [AlmaLinux](#almalinux) · [Fedora](#fedora) · [Arch / Manjaro](#arch) · [openSUSE](#opensuse)
+   - [Step 2 — Run the installer](#step-2--run-the-installer)
+4. [Services & ports](#services--ports)
+5. [Features](#features)
+6. [Telegram bot](#telegram-bot)
+7. [Updating an existing server](#updating-an-existing-server)
+8. [License key already used on another server](#license-key-already-used-on-another-server)
+9. [Post-installation](#post-installation)
+10. [Uninstalling](#uninstalling)
+11. [Maintainers](#maintainers)
+12. [Important notes](#important-notes) · [Support](#support)
 
 ---
 
-## 🌐 IPv4 & IPv6 Support
+## Requirements
 
-This installer fully supports both **IPv4** and **IPv6** network stacks:
+1. A **domain name**
+2. A **Telegram bot token** (get one from [@BotFather](https://t.me/botfather))
+3. A **VPS with root access**
+4. **systemd** support
 
-- **Dual-Stack**: Works on servers configured with both IPv4 and IPv6
-- **IPv4-only**: Standard single-stack IPv4 VPS setups supported out of the box
-- **IPv6-only**: Pure IPv6 environments are also supported
-- All services (SSH, OpenVPN, XRAY) bind to both stacks automatically where available
-- Cloudflare DNS can be configured with both `A` (IPv4) and `AAAA` (IPv6) records pointing to your VPS
+**IPv4 & IPv6:** dual-stack, IPv4-only and IPv6-only servers are all supported. Services bind to both stacks where available, and Cloudflare DNS can carry both `A` and `AAAA` records for your VPS.
 
 ---
 
-## ☁️ Cloudflare Settings
+## Cloudflare settings
 
-**PLEASE CONFIGURE YOUR DOMAIN IN CLOUDFLARE AS BELOW:**
+Configure your domain in Cloudflare like this before installing:
 
 | Setting | Value |
 |---------|-------|
-| SSL/TLS Encryption Mode | **Full** |
+| SSL/TLS encryption mode | **Full** |
 | SSL/TLS Recommender | **OFF** ❌ |
 | gRPC | **ON** ✅ |
 | WebSocket | **ON** ✅ |
 | Always Use HTTPS | **OFF** ❌ |
 | Under Attack Mode | **OFF** ❌ |
 
-**DNS Configuration:** Set DNS record to **DNS Only** (Grey Cloud) — Point to your VPS IP (both `A` and `AAAA` records supported)
+**DNS record:** set to **DNS only** (grey cloud) and point it to your VPS IP (`A` and/or `AAAA`).
 
 ---
 
-## 🚀 Installation
+## Installation
 
-> **Note:** The installer auto-detects your CPU architecture and runs the correct binary. Supported architectures: `x86_64`, `aarch64`, `armv7`, `i686`, `riscv64`.
+Installing is two steps: **prepare your distro** (one command, then reboot), then **run the installer**. The installer always comes from the **latest release**, so these commands never need a version number.
 
----
+### Step 1 — Prepare your distro
 
-### Debian 10/11/12 (Buster/Bullseye/Bookworm)
+Pick yours (or tap it in the badges at the top). Run the command as **root**, let the server reboot, then go to [Step 2](#step-2--run-the-installer).
 
-**First Time Setup:**
+| Distro | Versions | Jump to |
+|--------|----------|---------|
+| Debian | 10 Buster · 11 Bullseye · 12 Bookworm | [Debian](#debian) |
+| Ubuntu | 20.04 Focal · 22.04 Jammy · 24.04 Noble | [Ubuntu](#ubuntu) |
+| CentOS Stream / Rocky Linux | 8 · 9 | [CentOS / Rocky](#centos-rocky) |
+| AlmaLinux | 8 · 9 | [AlmaLinux](#almalinux) |
+| Fedora | 38 · 39 · 40 | [Fedora](#fedora) |
+| Arch Linux / Manjaro | rolling | [Arch / Manjaro](#arch) |
+| openSUSE | Leap 15.x · Tumbleweed | [openSUSE](#opensuse) |
+
+<a id="debian"></a>
+#### Debian 10 / 11 / 12
+
 ```bash
 apt update -y && apt install -y wget curl && apt upgrade -y && apt dist-upgrade -y && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="ubuntu"></a>
+#### Ubuntu 20.04 / 22.04 / 24.04 LTS
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### Ubuntu 20.04/22.04/24.04 LTS
-
-**First Time Setup:**
 ```bash
 apt-get update && apt-get install -y wget curl && apt-get upgrade -y && apt dist-upgrade -y && update-grub && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="centos-rocky"></a>
+#### CentOS 8 / 9 Stream · Rocky Linux 8 / 9
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### CentOS 8/9 Stream / Rocky Linux 8/9
-
-**First Time Setup:**
 ```bash
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="almalinux"></a>
+#### AlmaLinux 8 / 9
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### Fedora 38/39/40
-
-**First Time Setup:**
 ```bash
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="fedora"></a>
+#### Fedora 38 / 39 / 40
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### AlmaLinux 8/9
-
-**First Time Setup:**
 ```bash
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="arch"></a>
+#### Arch Linux / Manjaro
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### Arch Linux / Manjaro
-
-**First Time Setup:**
 ```bash
 pacman -S --noconfirm wget curl && pacman -Syu --noconfirm && grub-mkconfig -o /boot/grub/grub.cfg && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
+<a id="opensuse"></a>
+#### openSUSE Leap 15.x / Tumbleweed
 
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
-
----
-
-### openSUSE Leap 15.x / Tumbleweed
-
-**First Time Setup:**
 ```bash
 zypper install -y wget curl && zypper refresh && zypper update -y && zypper dist-upgrade -y && reboot
 ```
 
-**Installation — x86_64 (64-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-x86_64 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — aarch64 (64-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-aarch64 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — armv7 (32-bit ARM):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-armv7 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — i686 (32-bit Intel/AMD):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-i686 -O installer && chmod +x installer && ./installer
-```
-
-**Installation — riscv64 (RISC-V 64-bit):**
-```bash
-wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/download/v0.1.7/installer-riscv64 -O installer && chmod +x installer && ./installer
-```
+➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
 
 ---
 
-## [ SERVICES ]
+### Step 2 — Run the installer
 
-✅ **SSH SERVICES**
-- SSH WebSocket TLS & Non-TLS: 443/80
-- SSH UDP Custom: 8443
-- SSH SSL/TLS: 443
+Log back in as root after the reboot and run this one command. It detects your CPU architecture (`x86_64`, `aarch64`, `armv7`, `i686`, `riscv64`), downloads the matching binary from the **latest release**, and starts it:
 
-✅ **OPENVPN SERVICES**
-- OpenVPN WebSocket TLS & Non-TLS: 443/80
-- OpenVPN TCP: 1194
-- OpenVPN UDP: 2200
-- OpenVPN SSL: 443
+```bash
+ARCH=$(uname -m); case "$ARCH" in armv7*|armv8l) ARCH=armv7;; arm64) ARCH=aarch64;; i[3-5]86) ARCH=i686;; esac
+wget -q "https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-$ARCH" -O installer && chmod +x installer && ./installer
+```
 
-✅ **XRAY SERVICES**
-- XRAY VMESS WS/gRPC/HTTPUpgrade/XHTTP: 443/80
-- XRAY VLESS WS/gRPC/HTTPUpgrade/XHTTP: 443/80
-- XRAY TROJAN WS/gRPC/HTTPUpgrade/XHTTP: 443/80
+<details>
+<summary><b>Prefer to pick the architecture yourself?</b></summary>
+
+<br>
+
+Every link below points at `releases/latest/download/`, which GitHub always redirects to the newest release.
+
+| Architecture | CPU | Command |
+|--------------|-----|---------|
+| `x86_64` | 64-bit Intel / AMD | `wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-x86_64 -O installer && chmod +x installer && ./installer` |
+| `aarch64` | 64-bit ARM | `wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-aarch64 -O installer && chmod +x installer && ./installer` |
+| `armv7` | 32-bit ARM | `wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-armv7 -O installer && chmod +x installer && ./installer` |
+| `i686` | 32-bit Intel / AMD | `wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-i686 -O installer && chmod +x installer && ./installer` |
+| `riscv64` | 64-bit RISC-V | `wget -q https://github.com/WYCLIFF001/bugsleuth-vpn/releases/latest/download/installer-riscv64 -O installer && chmod +x installer && ./installer` |
+
+Not sure which one you have? Run `uname -m`.
+
+</details>
+
+<details>
+<summary><b>Need a specific version instead of the latest?</b></summary>
+
+<br>
+
+Swap `latest/download` for `download/<tag>` — for example `releases/download/v0.1.7/installer-x86_64`. All tags are listed on the [Releases page](https://github.com/WYCLIFF001/bugsleuth-vpn/releases).
+
+</details>
 
 ---
 
-## [ OTHER FEATURES ]
+## Services & ports
 
-✅ Telegram Bot Management<br>
-✅ Account Auto-Delete (Expired)<br>
-✅ Account Auto-Renewal<br>
-✅ UDPGW : 7100-7300<br>
-✅ SlowDNS Support<br>
-✅ Multi-Protocol Support<br>
-✅ Automated Installation<br>
-✅ Admin Control Panel<br>
-✅ IPv4 & IPv6 Dual-Stack Support<br>
+| Group | Service | Port(s) |
+|-------|---------|---------|
+| **SSH** | OpenSSH | 22 |
+| | SSH WebSocket (TLS & non-TLS) | 443 / 80 |
+| | SSH SSL/TLS | 443 |
+| | SSH UDP Custom | 8443 |
+| **OpenVPN** | WebSocket (TLS & non-TLS) | 443 / 80 |
+| | TCP | 1194 |
+| | UDP | 2200 |
+| | SSL | 443 |
+| **XRAY** | VMess — WS · gRPC · HTTPUpgrade · XHTTP | 443 / 80 |
+| | VLESS — WS · gRPC · HTTPUpgrade · XHTTP | 443 / 80 |
+| | Trojan — WS · gRPC · HTTPUpgrade · XHTTP | 443 / 80 |
+| **Other** | BadVPN UDPGW | 7100, 7200, 7300 |
+| | SlowDNS | supported |
 
----
+**XRAY transport modes:** WebSocket ✅ · gRPC ✅ · HTTPUpgrade ✅ · XHTTP (Reality) ✅ · XHTTP (Vision) ✅ · XHTTP (SplitHTTP) ✅
 
-```yaml
-[ Service & Port Configuration ]
-
-SSH SERVICES:
-   - OpenSSH                 : 22
-   - SSH WebSocket           : 80, 443
-   - SSH WebSocket SSL       : 443
-   - SSH UDP Custom          : 8443
-
-OPENVPN SERVICES:
-   - OpenVPN WS              : 80
-   - OpenVPN WS SSL          : 443
-   - OpenVPN TCP             : 1194
-   - OpenVPN UDP             : 2200
-   - OpenVPN SSL             : 443
-
-XRAY SERVICES:
-   - VLESS WS/gRPC           : 443/80
-   - VLESS HTTPUpgrade       : 443/80
-   - VLESS XHTTP             : 443/80
-   - VMESS WS/gRPC           : 443/80
-   - VMESS HTTPUpgrade       : 443/80
-   - VMESS XHTTP             : 443/80
-   - TROJAN WS/gRPC          : 443/80
-   - TROJAN HTTPUpgrade      : 443/80
-   - TROJAN XHTTP            : 443/80
-
-OTHER SERVICES:
-   - BadVPN UDP              : 7100, 7200, 7300
-   - SlowDNS                 : Supported
-
-XRAY TRANSPORT MODES:
-   - WebSocket (WS)          : ✅
-   - gRPC                    : ✅
-   - HTTPUpgrade             : ✅
-   - XHTTP (Reality)         : ✅
-   - XHTTP (Vision)          : ✅
-   - XHTTP (SplitHTTP)       : ✅
-
-NETWORK STACK:
-   - IPv4                    : ✅
-   - IPv6                    : ✅
-   - Dual-Stack (IPv4+IPv6)  : ✅
-```
+HAProxy is the only ingress — nginx is no longer installed.
 
 ---
 
-## 🤖 Telegram Bot Commands
+## Features
+
+- ✅ Telegram bot management
+- ✅ Automatic deletion of expired accounts
+- ✅ Account auto-renewal
+- ✅ Multi-protocol support (SSH, OpenVPN, XRAY)
+- ✅ SlowDNS and BadVPN UDPGW (7100–7300)
+- ✅ Admin control panel
+- ✅ Automated installation
+- ✅ IPv4 / IPv6 dual-stack
+
+---
+
+## Telegram bot
+
+| Command | What it does |
+|---------|--------------|
+| `/start` | Start the bot and show the main menu |
+| `/help` | Show the help guide |
+| `/cancel` | Cancel the current operation |
+
+**Main features:** SSH account management (create / delete / renew / list) · XRAY account management (VLESS / VMess / Trojan) · server information · admin management.
+
+**Message formats:**
 
 ```
-/start  - Start bot & show main menu
-/help   - Display help guide
-/cancel - Cancel current operation
-```
-
-**Main Features:**
-- 🔐 SSH Account Management (Create/Delete/Renew/List)
-- 🚀 XRAY Account Management (VLESS/VMESS/TROJAN)
-- ℹ️ Server Information
-- 👥 Admin Management
-
-**Account Creation Format:**
-```
-SSH    : username:password:days
-XRAY   : username:days
+Create : SSH  → username:password:days
+         XRAY → username:days
 Delete : password (SSH) / UUID (XRAY)
 Renew  : password:days (SSH) / UUID:days (XRAY)
 ```
 
 ---
 
-## 🔁 Running the script on a server that already has it
+## Updating an existing server
 
-The script detects an existing installation and, instead of the install
-wizard, shows the same server-information card followed by what is installed
-against the latest GitHub releases:
+Run the installer again on a server that already has it. Instead of the install wizard it shows the server-information card, then compares what is installed against the latest GitHub releases:
 
 | Binary | Installed | Latest | Status |
 |--------|-----------|--------|--------|
@@ -443,45 +273,35 @@ and asks what to do:
 - **Full reinstall** — run the whole installer again (asks to confirm first)
 - **Quit** — change nothing
 
-HAProxy is the only ingress. nginx is no longer installed; on an existing
-server it is stopped and disabled during an update or reinstall.
+On an existing server, nginx is stopped and disabled during an update or reinstall.
 
-## 🗑️ Uninstalling
+---
+
+## License key already used on another server
+
+A key is bound to the server(s) that activated it. When the installer (or `autobot --activate <KEY>`) finds the key active on a different server, nothing is changed and the installer asks whether to **force activate** instead. Forcing moves the key to this server and cuts the old one off.
+
+The license server decides, not this machine. It only agrees when the server using the key has not contacted it for over an hour (every live server checks in hourly, plus a margin). A server that is still up is refused, and the installer says so.
 
 ```bash
-installer --uninstall
+autobot --activate <KEY>          # exit code 3 if the key is bound to another server
+autobot --force-activate <KEY>    # replace that server; exit code 4 if it is still active
 ```
 
-Asks "Are you sure?" (default **No**) and then for the word `UNINSTALL` before
-anything is touched. It then:
+Exit codes: `0` activated · `1` any other failure · `3` key in use elsewhere · `4` force refused.
 
-- stops and disables every service (ws, bssh, bot, bvpn, xray, udp-custom,
-  dnstt, both OpenVPN instances, haproxy) and deletes their unit files
-- unpins HAProxy, and removes the `haproxy`, `openvpn` and `speedtest` packages
-  (and the Ookla repo)
-- deletes the binaries — including `/usr/sbin/haproxy` and its backup
-- deletes every folder it created: `/etc/websocket-proxy`, `/etc/xray`,
-  `/etc/domain`, `/etc/openvpn`, `/etc/haproxy`, logs, `acme.sh`
-- deletes the cron jobs (including the nightly auto-reboot), the sysctl / limits
-  tuning and the banners, and takes its firewall rules out again
+---
 
-This **deletes the bot database (every account) and the TLS certificates** and
-cannot be undone. Files that were edited in place (`sshd_config`, the PAM
-password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel,
-fail2ban and nginx are left alone — there is no original to restore.
+## Post-installation
 
-If you reach the server through its own tunnel you will be disconnected when
-`ws` stops; the uninstall carries on regardless and logs to
-`/var/log/autoscript-uninstall.log`. A reboot afterwards is recommended.
+**Open these ports in your cloud firewall:**
 
-## 🔒 Post Installation
-
-**Required Open Ports (Cloud Firewall):**
 ```
 22, 80, 443, 1194, 2200, 8443
 ```
 
-**Verify Services:**
+**Verify services:**
+
 ```bash
 systemctl status haproxy
 systemctl status ssh
@@ -497,19 +317,72 @@ systemctl status bot
 
 ---
 
-## ⚠️ Important Notes
+## Uninstalling
 
-- Script requires **systemd** support
-- Domain must be configured before installation
-- Keep Telegram bot token secure
-- Regular backups recommended
-- Monitor server resources
+```bash
+installer --uninstall
+```
+
+Asks "Are you sure?" (default **No**) and then for the word `UNINSTALL` before anything is touched. It then:
+
+- stops and disables every service (ws, bssh, bot, bvpn, xray, udp-custom, dnstt, both OpenVPN instances, haproxy) and deletes their unit files
+- unpins HAProxy, and removes the `haproxy`, `openvpn` and `speedtest` packages (and the Ookla repo)
+- deletes the binaries — including `/usr/sbin/haproxy` and its backup
+- deletes every folder it created: `/etc/websocket-proxy`, `/etc/xray`, `/etc/domain`, `/etc/openvpn`, `/etc/haproxy`, logs, `acme.sh`
+- deletes the cron jobs (including the nightly auto-reboot), the sysctl / limits tuning and the banners, and takes its firewall rules out again
+
+> ⚠️ This **deletes the bot database (every account) and the TLS certificates** and cannot be undone. Files that were edited in place (`sshd_config`, the PAM password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel, fail2ban and nginx are left alone — there is no original to restore.
+
+If you reach the server through its own tunnel you will be disconnected when `ws` stops; the uninstall carries on regardless and logs to `/var/log/autoscript-uninstall.log`. A reboot afterwards is recommended.
 
 ---
 
-## 📞 Support
+## Maintainers
 
-Issues? Check [existing issues](../../issues) or [create new one](../../issues/new)
+### Cutting a release (no README edit needed)
+
+The README never hard-codes a version. The install commands use `releases/latest/download/…` and the release badge reads the newest release from GitHub, so publishing a release is all it takes:
+
+1. Bump `version` in `Cargo.toml`.
+2. Build every architecture with `./static.sh` → `dist/installer-<arch>`.
+3. Create a GitHub release (tag e.g. `v0.1.9`) and upload **all five** files, named exactly:
+   `installer-x86_64`, `installer-aarch64`, `installer-armv7`, `installer-i686`, `installer-riscv64`.
+
+> `latest` ignores drafts and pre-releases. If a release is marked pre-release, the README keeps serving the previous one.
+
+### Building `configs.zip`
+
+OpenVPN certificates are pre-generated so an install does not spend minutes on a CA and DH parameters. Only five files differ per set, so the zip holds the shared files once:
+
+```
+configs/openvpn/common/   server-*.conf, client-*.ovpn, openvpn-server@*.service
+configs/openvpn/sets/N/   ca.crt  server.crt  server.key  dh.pem  ta.key
+```
+
+```bash
+./vpn.sh 30 configs/openvpn/sets   # [count] [dir]: sets 1…30 (defaults: 30, current directory)
+zip -r configs.zip configs         # needs: apt install easy-rsa openvpn
+```
+
+Re-running `vpn.sh` keeps the sets that are already complete and only makes the missing ones.
+
+The installer picks one set at random per server and builds the client profiles from the template plus that set's `ca.crt`. The CA private key is created in a temporary directory and deleted; it is never part of a set. The server configs enable the management socket (`/run/openvpn-server/{tcp,udp}.sock`) that the bot uses to drop one user without restarting OpenVPN. On an update the installer adds it to servers installed by an older version.
+
+The same socket is how the bot enforces each OpenVPN account's login limit. OpenVPN cannot do this itself (PAM's `maxlogins` is never consulted by its auth plugin), so every 10 seconds the bot lists the live clients, adds up each username across the TCP and UDP servers, and drops the newest connections beyond that account's limit (`client-kill <id> HALT`). An extra device can therefore be connected for up to 10 seconds. If the bot or a socket is unavailable nothing is blocked.
+
+---
+
+## Important notes
+
+- The script requires **systemd**
+- Configure your domain before installing
+- Keep your Telegram bot token secret
+- Back up regularly
+- Monitor server resources
+
+## Support
+
+Issues? Check the [existing issues](../../issues) or [open a new one](../../issues/new).
 
 ---
 
