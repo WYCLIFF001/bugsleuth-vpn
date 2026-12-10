@@ -18,7 +18,7 @@
   <img alt="XRAY Trojan" src="https://img.shields.io/badge/XRAY-Trojan-f34b20?style=for-the-badge">
 </p>
 
-<p align="center"><b>Tap your distro to jump straight to its install steps 👇</b></p>
+<p align="center"><b>Tap your distro to jump straight to its install steps</b></p>
 
 <p align="center">
   <a href="#debian"><img alt="Debian 10/11/12" src="https://img.shields.io/static/v1?style=for-the-badge&logo=debian&label=Debian&message=10%20%7C%2011%20%7C%2012&color=a80030"></a>
@@ -69,11 +69,11 @@ Configure your domain in Cloudflare like this before installing:
 | Setting | Value |
 |---------|-------|
 | SSL/TLS encryption mode | **Full** |
-| SSL/TLS Recommender | **OFF** ❌ |
-| gRPC | **ON** ✅ |
-| WebSocket | **ON** ✅ |
-| Always Use HTTPS | **OFF** ❌ |
-| Under Attack Mode | **OFF** ❌ |
+| SSL/TLS Recommender | **OFF** |
+| gRPC | **ON** |
+| WebSocket | **ON** |
+| Always Use HTTPS | **OFF** |
+| Under Attack Mode | **OFF** |
 
 **DNS record:** set to **DNS only** (grey cloud) and point it to your VPS IP (`A` and/or `AAAA`).
 
@@ -104,7 +104,7 @@ Pick yours (or tap it in the badges at the top). Run the command as **root**, le
 apt update -y && apt install -y wget curl && apt upgrade -y && apt dist-upgrade -y && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="ubuntu"></a>
 #### Ubuntu 20.04 / 22.04 / 24.04 LTS
@@ -113,7 +113,7 @@ apt update -y && apt install -y wget curl && apt upgrade -y && apt dist-upgrade 
 apt-get update && apt-get install -y wget curl && apt-get upgrade -y && apt dist-upgrade -y && update-grub && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="centos-rocky"></a>
 #### CentOS 8 / 9 Stream · Rocky Linux 8 / 9
@@ -122,7 +122,7 @@ apt-get update && apt-get install -y wget curl && apt-get upgrade -y && apt dist
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="almalinux"></a>
 #### AlmaLinux 8 / 9
@@ -131,7 +131,7 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="fedora"></a>
 #### Fedora 38 / 39 / 40
@@ -140,7 +140,7 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o /boot/grub2/grub.cfg && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="arch"></a>
 #### Arch Linux / Manjaro
@@ -149,7 +149,7 @@ dnf install -y wget curl && dnf update -y && dnf upgrade -y && grub2-mkconfig -o
 pacman -S --noconfirm wget curl && pacman -Syu --noconfirm && grub-mkconfig -o /boot/grub/grub.cfg && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 <a id="opensuse"></a>
 #### openSUSE Leap 15.x / Tumbleweed
@@ -158,7 +158,7 @@ pacman -S --noconfirm wget curl && pacman -Syu --noconfirm && grub-mkconfig -o /
 zypper install -y wget curl && zypper refresh && zypper update -y && zypper dist-upgrade -y && reboot
 ```
 
-➡️ Next: [Step 2 — Run the installer](#step-2--run-the-installer) · ⬆️ [Back to distro list](#step-1--prepare-your-distro)
+Next: [Step 2 — Run the installer](#step-2--run-the-installer) · [Back to distro list](#step-1--prepare-your-distro)
 
 ---
 
@@ -219,7 +219,7 @@ Swap `latest/download` for `download/<tag>` — for example `releases/download/v
 | **Other** | BadVPN UDPGW | 7100, 7200, 7300 |
 | | SlowDNS | supported |
 
-**XRAY transport modes:** WebSocket ✅ · gRPC ✅ · HTTPUpgrade ✅ · XHTTP (Reality) ✅ · XHTTP (Vision) ✅ · XHTTP (SplitHTTP) ✅
+**XRAY transport modes:** WebSocket · gRPC · HTTPUpgrade · XHTTP (Reality) · XHTTP (Vision) · XHTTP (SplitHTTP)
 
 HAProxy is the only ingress — nginx is no longer installed.
 
@@ -227,14 +227,14 @@ HAProxy is the only ingress — nginx is no longer installed.
 
 ## Features
 
-- ✅ Telegram bot management
-- ✅ Automatic deletion of expired accounts
-- ✅ Account auto-renewal
-- ✅ Multi-protocol support (SSH, OpenVPN, XRAY)
-- ✅ SlowDNS and BadVPN UDPGW (7100–7300)
-- ✅ Admin control panel
-- ✅ Automated installation
-- ✅ IPv4 / IPv6 dual-stack
+- Telegram bot management
+- Automatic deletion of expired accounts
+- Account auto-renewal
+- Multi-protocol support (SSH, OpenVPN, XRAY)
+- SlowDNS and BadVPN UDPGW (7100–7300)
+- Admin control panel
+- Automated installation
+- IPv4 / IPv6 dual-stack
 
 ---
 
@@ -331,7 +331,7 @@ Asks "Are you sure?" (default **No**) and then for the word `UNINSTALL` before a
 - deletes every folder it created: `/etc/websocket-proxy`, `/etc/xray`, `/etc/domain`, `/etc/openvpn`, `/etc/haproxy`, logs, `acme.sh`
 - deletes the cron jobs (including the nightly auto-reboot), the sysctl / limits tuning and the banners, and takes its firewall rules out again
 
-> ⚠️ This **deletes the bot database (every account) and the TLS certificates** and cannot be undone. Files that were edited in place (`sshd_config`, the PAM password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel, fail2ban and nginx are left alone — there is no original to restore.
+> **Warning:** This **deletes the bot database (every account) and the TLS certificates** and cannot be undone. Files that were edited in place (`sshd_config`, the PAM password rules, `/etc/shells`, `limits.conf`), the hostname, timezone, kernel, fail2ban and nginx are left alone — there is no original to restore.
 
 If you reach the server through its own tunnel you will be disconnected when `ws` stops; the uninstall carries on regardless and logs to `/var/log/autoscript-uninstall.log`. A reboot afterwards is recommended.
 
@@ -387,6 +387,6 @@ Issues? Check the [existing issues](../../issues) or [open a new one](../../issu
 ---
 
 <p align="center">
-<b>Made with ❤️ for the Community</b><br>
-⭐ Star this repo if you find it useful!
+<b>Made for the Community</b><br>
+Star this repo if you find it useful!
 </p>
